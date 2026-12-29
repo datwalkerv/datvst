@@ -25,7 +25,7 @@ void FlatButton::paintButton (juce::Graphics& g, bool over, bool down)
 {
     const auto r = getLocalBounds().toFloat().reduced (1.0f);
     const auto on = getToggleState();
-    const auto isText = curve == nullptr && isToggleable();
+    const auto isText = curve == nullptr;
 
     if (! isText && (on || over || down))
     {
@@ -44,7 +44,7 @@ void FlatButton::paintButton (juce::Graphics& g, bool over, bool down)
         if (on) g.setColour (accent);
         g.strokePath (curvePath (*curve, r.reduced (10.0f, 15.0f)), juce::PathStrokeType (1.6f, juce::PathStrokeType::curved));
     }
-    else if (isText)
+    else
     {
         g.setFont (font (15.0f, "Medium"));
         g.drawText (getButtonText(), r, juce::Justification::centred);
@@ -53,15 +53,6 @@ void FlatButton::paintButton (juce::Graphics& g, bool over, bool down)
             g.setColour (accent);
             g.fillRect (r.withSizeKeepingCentre (22.0f, 2.0f).withY (r.getCentreY() + 11.0f));
         }
-    }
-    else
-    {
-        const auto tip = getButtonText() == "<" ? -3.0f : 3.0f;
-        juce::Path chevron;
-        chevron.startNewSubPath (r.getCentreX() - tip, r.getCentreY() - 6.0f);
-        chevron.lineTo (r.getCentreX() + tip, r.getCentreY());
-        chevron.lineTo (r.getCentreX() - tip, r.getCentreY() + 6.0f);
-        g.strokePath (chevron, juce::PathStrokeType (1.8f, juce::PathStrokeType::curved, juce::PathStrokeType::rounded));
     }
 }
 

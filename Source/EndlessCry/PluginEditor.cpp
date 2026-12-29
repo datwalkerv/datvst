@@ -3,98 +3,96 @@
 
 using namespace ui;
 
-void StyleTile::paintButton (juce::Graphics& g, bool over, bool down)
-{
-    auto r = getLocalBounds().toFloat().reduced (1.0f);
-    const auto on = getToggleState();
+static constexpr int numStyles = (int) cry::styles.size();
 
-    if (on || over || down)
-    {
-        g.setColour (raised.withMultipliedAlpha (on || down ? 1.0f : 0.6f));
-        g.fillRoundedRectangle (r, 6.0f);
-    }
-    if (hasKeyboardFocus (false))
-    {
-        g.setColour (ink);
-        g.drawRoundedRectangle (r.reduced (0.5f), 6.0f, 1.2f);
-    }
-
-    g.setColour (on || over ? ink : grey);
-    g.setFont (font (13.0f, "Medium"));
-    g.drawText (getButtonText(), r.removeFromBottom (36.0f), juce::Justification::centred);
-
-    const auto area = r.reduced (9.0f, 14.0f);
-    const auto wildness = (float) (index + 1) / (float) cry::styles.size();
-    juce::Path wave;
-    for (int i = 0; i <= 120; ++i)
-    {
-        const auto x = (float) i / 120.0f;
-        const auto y = x * wildness * std::sin (juce::MathConstants<float>::twoPi * x * (1.5f + (float) index * 0.75f));
-        const juce::Point<float> pt { area.getX() + x * area.getWidth(), area.getCentreY() - y * area.getHeight() * 0.5f };
-        i == 0 ? wave.startNewSubPath (pt) : wave.lineTo (pt);
-    }
-    if (on) g.setColour (accent);
-    g.strokePath (wave, juce::PathStrokeType (1.6f, juce::PathStrokeType::curved));
-}
-
-History::History (EndlessCryProcessor& p) : processor (p)
+Face::Face (EndlessCryProcessor& p) : processor (p)
 {
     setInterceptsMouseClicks (false, false);
-    setTitle ("Waveform and intensity display");
+    setTitle ("Face that cries harder as intensity rises");
     startTimerHz (30);
 }
 
-void History::paint (juce::Graphics& g)
+void Face::paint (juce::Graphics& g)
 {
-    const auto bounds = getLocalBounds().toFloat();
-    g.setColour (panel);
-    g.fillRoundedRectangle (bounds, 10.0f);
+    const auto r = getLocalBounds().toFloat();
+    const auto a = processor.params.getRawParameterValue ("intensity")->load() / 100.0f;
+    const auto mix = [a] (float calm, float crying) { return calm + a * (crying - calm); };
+    const auto rounded = [] (float width) { return juce::PathStrokeType (width, juce::PathStrokeType::curved, juce::PathStrokeType::rounded); };
 
-    const auto r = bounds.reduced (14.0f, 18.0f);
+    juce::Path frame;
+    frame.addRoundedRectangle (r, 10.0f);
+    g.reduceClipRegion (frame);
+    g.fillAll (panel);
+
+    const auto centre = r.getCentre().translated (0.0f, mix (0.0f, -34.0f));
+    const auto at = [centre] (float x, float y) { return centre.translated (x, y); };
+    const auto surface = r.getBottom() - a * r.getHeight() * 0.25f;
+
     g.setColour (raised);
-    for (int i = 1; i < 4; ++i)
-        g.fillRect (r.getX() + r.getWidth() * (float) i / 4.0f, r.getY(), 1.0f, r.getHeight());
+    g.fillEllipse (juce::Rectangle<float> (224.0f, 224.0f).withCentre (centre));
 
-    constexpr auto numBins = EndlessCryProcessor::numBins;
-    const auto oldest = processor.newestBin.load (std::memory_order_relaxed) + 1;
-    const auto binWidth = r.getWidth() / (float) numBins;
-    juce::Path line;
-    g.setColour (grey.withAlpha (0.45f));
-    for (int i = 0; i < numBins; ++i)
+    for (auto side : { -1.0f, 1.0f })
     {
-        const auto bin = (size_t) ((oldest + i) % numBins);
-        const auto x = r.getX() + (float) i * binWidth;
-        const auto height = juce::jmin (1.0f, processor.peaks[bin].load (std::memory_order_relaxed)) * r.getHeight();
-        if (height > 0.5f)
-            g.fillRect (x, r.getCentreY() - height * 0.5f, binWidth, height);
+        // Tears start as drops under the eyes and become streams that reach the pool.
+        if (a > 0.0f)
+        {
+            const auto top = at (side * 55.0f, -16.0f);
+            const auto width = mix (5.0f, 24.0f);
+            const auto length = juce::jmin (surface + 10.0f - top.y, width + a * 420.0f);
+            g.setColour (accent);
+            g.fillRoundedRectangle (top.x - width * 0.5f, top.y, width, length, width * 0.5f);
+        }
 
-        const juce::Point<float> pt { x, r.getBottom() - processor.intensities[bin].load (std::memory_order_relaxed) * r.getHeight() };
-        i == 0 ? line.startNewSubPath (pt) : line.lineTo (pt);
+        g.setColour (ink);
+        juce::Path eye, brow;
+        eye.startNewSubPath (at (side * 24.0f, -18.0f));
+        eye.quadraticTo (at (side * 46.0f, mix (-8.0f, -44.0f)), at (side * 68.0f, mix (-18.0f, -10.0f)));
+        g.strokePath (eye, rounded (5.0f));
+        brow.startNewSubPath (at (side * 24.0f, mix (-46.0f, -74.0f)));
+        brow.quadraticTo (at (side * 48.0f, mix (-54.0f, -66.0f)), at (side * 72.0f, mix (-46.0f, -42.0f)));
+        g.strokePath (brow, rounded (5.0f));
     }
 
-    auto tide = line;
-    tide.lineTo (r.getBottomRight());
-    tide.lineTo (r.getBottomLeft());
-    tide.closeSubPath();
-    g.setColour (accent.withAlpha (0.07f));
-    g.fillPath (tide);
-    g.setColour (accent);
-    g.strokePath (line, juce::PathStrokeType (2.0f, juce::PathStrokeType::curved));
+    // A closed line that opens into a downturned wail.
+    const auto half = mix (18.0f, 42.0f);
+    juce::Path mouth;
+    mouth.startNewSubPath (at (-half, mix (44.0f, 72.0f)));
+    mouth.cubicTo (at (-half, mix (44.0f, 4.0f)), at (half, mix (44.0f, 4.0f)), at (half, mix (44.0f, 72.0f)));
+    mouth.cubicTo (at (half * 0.7f, mix (44.0f, 88.0f)), at (-half * 0.7f, mix (44.0f, 88.0f)), at (-half, mix (44.0f, 72.0f)));
+    mouth.closeSubPath();
+    g.setColour (background);
+    g.fillPath (mouth);
+    g.setColour (ink);
+    g.strokePath (mouth, rounded (5.0f));
+
+    if (a > 0.0f)
+    {
+        const auto time = (float) std::fmod (juce::Time::getMillisecondCounterHiRes() / 1000.0, 1000.0 * juce::MathConstants<double>::twoPi);
+        juce::Path pool;
+        pool.startNewSubPath (r.getBottomLeft());
+        for (auto x = r.getX(); x <= r.getRight() + 4.0f; x += 4.0f)
+            pool.lineTo (x, surface + 4.0f * a * std::sin (x * 0.035f + 2.0f * time));
+        pool.lineTo (r.getBottomRight());
+        pool.closeSubPath();
+        g.setColour (accent);
+        g.fillPath (pool);
+    }
 }
 
 EndlessCryEditor::EndlessCryEditor (EndlessCryProcessor& p)
-    : AudioProcessorEditor (p), history (p),
+    : AudioProcessorEditor (p), face (p),
       intensityAttachment (p.params, "intensity", intensity),
       styleAttachment (*p.params.getParameter ("style"), [this] (float v)
       {
-          for (int i = 0; i < tiles.size(); ++i)
-              tiles[i]->setToggleState (i == juce::roundToInt (v), juce::dontSendNotification);
+          currentStyle = juce::roundToInt (v);
+          name.setText (cry::styles[(size_t) currentStyle].name, juce::dontSendNotification);
+          repaint();
       })
 {
     logo.restoreFromString (wordmark);
     logo.scaleToFit (28.0f, 24.0f, 280.0f, 16.0f, true);
     logo.applyTransform (juce::AffineTransform::translation (28.0f - logo.getBounds().getX(), 0.0f));
-    addAndMakeVisible (history);
+    addAndMakeVisible (face);
 
     intensity.setLookAndFeel (&look);
     intensity.setTitle ("Intensity");
@@ -104,20 +102,29 @@ EndlessCryEditor::EndlessCryEditor (EndlessCryProcessor& p)
     intensity.setDoubleClickReturnValue (true, 0.0);
     addAndMakeVisible (intensity);
 
-    for (int i = 0; i < (int) cry::styles.size(); ++i)
-    {
-        auto* b = tiles.add (new StyleTile (i));
-        b->setTitle ("Style " + b->getButtonText());
-        b->setToggleable (true);
-        b->onClick = [this, i] { styleAttachment.setValueAsCompleteGesture ((float) i); };
-        addAndMakeVisible (b);
-    }
+    name.setFont (font (19.0f, "Medium"));
+    name.setColour (juce::Label::textColourId, ink);
+    name.setJustificationType (juce::Justification::centred);
+    name.setInterceptsMouseClicks (false, false);
+    addAndMakeVisible (name);
+
+    previous.setTitle ("Previous style");
+    next.setTitle ("Next style");
+    previous.onClick = [this] { changeStyle (-1); };
+    next.onClick = [this] { changeStyle (1); };
+    addAndMakeVisible (previous);
+    addAndMakeVisible (next);
 
     styleAttachment.sendInitialUpdate();
     setSize (720, 440);
 }
 
 EndlessCryEditor::~EndlessCryEditor() { intensity.setLookAndFeel (nullptr); }
+
+void EndlessCryEditor::changeStyle (int direction)
+{
+    styleAttachment.setValueAsCompleteGesture ((float) juce::negativeAwareModulo (currentStyle + direction, numStyles));
+}
 
 void EndlessCryEditor::paint (juce::Graphics& g)
 {
@@ -127,12 +134,30 @@ void EndlessCryEditor::paint (juce::Graphics& g)
     g.setColour (grey);
     g.setFont (font (13.0f));
     g.drawText ("by datwalkerv", 492, 22, 200, 20, juce::Justification::centredRight);
+
+    const auto plate = name.getBounds().toFloat();
+    g.setColour (panel);
+    g.fillRoundedRectangle (plate, 8.0f);
+    g.setColour (raised);
+    g.drawRoundedRectangle (plate.reduced (0.5f), 8.0f, 1.0f);
+
+    // The level tag sits on the plate and moves right as the styles get harder.
+    const auto room = plate.getWidth() - 16.0f - 72.0f;
+    const juce::Rectangle<float> tag { plate.getX() + 8.0f + room * (float) currentStyle / (float) (numStyles - 1), plate.getY() - 21.0f, 72.0f, 21.0f };
+    juce::Path shape;
+    shape.addRoundedRectangle (tag.getX(), tag.getY(), tag.getWidth(), tag.getHeight(), 5.0f, 5.0f, true, true, false, false);
+    g.setColour (accent);
+    g.fillPath (shape);
+    g.setColour (juce::Colours::white);
+    g.setFont (font (12.0f, "Medium"));
+    g.drawText (juce::String (cry::styles[(size_t) currentStyle].level).toUpperCase(), tag, juce::Justification::centred);
 }
 
 void EndlessCryEditor::resized()
 {
-    history.setBounds (28, 60, 664, 188);
-    intensity.setBounds (24, 264, 152, 152);
-    for (int i = 0; i < tiles.size(); ++i)
-        tiles[i]->setBounds (202 + i * 70, 280, 70, 120);
+    face.setBounds (372, 60, 320, 352);
+    intensity.setBounds (74, 66, 224, 224);
+    previous.setBounds (28, 370, 32, 32);
+    next.setBounds (312, 370, 32, 32);
+    name.setBounds (66, 360, 240, 52);
 }

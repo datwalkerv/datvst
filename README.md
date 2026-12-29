@@ -3,7 +3,7 @@
 By datwalkerv. VST3 plugins for Apple Silicon Macs and 64-bit Windows.
 
 - **Kickstop**: tempo-synced ducking (sidechain-style pumping without routing).
-- **Endless Cry**: build-ups with one Intensity knob and seven styles.
+- **Endless Cry**: build-ups with one Intensity knob and seven styles, from soft to extreme.
 
 ## Build and install
 ### Mac
@@ -39,7 +39,11 @@ Ducking follows the song position, so audio passes through unchanged while the t
 Double-click the knob to return to 100%.
 
 ### Endless Cry
-1. Add Endless Cry to the master, a bus or a single track, and pick a style.
+1. Add Endless Cry to the master, a bus or a single track, and pick a style with the arrows:
+   - Soft: Tears in the Air, Helium Sobbing. The bass fades out; the rest stays.
+   - Medium: No Tissues, Face Melting Grief. A steep filter climbs until only the highs are left.
+   - Hard: Slap in the Feels, Broken Heart. The same, with hiss and tones that keep rising.
+   - Extreme: Drama Dynamite. The rising tones follow the knob.
 2. Automate Intensity up through the build, then back to 0 on the drop.
 
 At 0 the audio passes through unchanged, and echo and reverb tails are cut. It also works while the transport is stopped.

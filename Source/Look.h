@@ -77,4 +77,33 @@ inline void KnobLook::drawRotarySlider (juce::Graphics& g, int x, int y, int w, 
     g.setFont (font (12.0f));
     g.drawText (s.getTitle(), circle (body).translated (0.0f, 16.0f), juce::Justification::centred);
 }
+
+// A chevron: "<" or ">".
+struct ArrowButton final : juce::Button
+{
+    explicit ArrowButton (const juce::String& text) : Button (text) { setMouseClickGrabsKeyboardFocus (false); }
+
+    void paintButton (juce::Graphics& g, bool over, bool down) override
+    {
+        const auto r = getLocalBounds().toFloat().reduced (1.0f);
+        if (over || down)
+        {
+            g.setColour (raised.withMultipliedAlpha (down ? 1.0f : 0.6f));
+            g.fillRoundedRectangle (r, 6.0f);
+        }
+        if (hasKeyboardFocus (false))
+        {
+            g.setColour (ink);
+            g.drawRoundedRectangle (r.reduced (0.5f), 6.0f, 1.2f);
+        }
+
+        const auto tip = getButtonText() == "<" ? -3.0f : 3.0f;
+        juce::Path chevron;
+        chevron.startNewSubPath (r.getCentreX() - tip, r.getCentreY() - 6.0f);
+        chevron.lineTo (r.getCentreX() + tip, r.getCentreY());
+        chevron.lineTo (r.getCentreX() - tip, r.getCentreY() + 6.0f);
+        g.setColour (over ? ink : grey);
+        g.strokePath (chevron, juce::PathStrokeType (1.8f, juce::PathStrokeType::curved, juce::PathStrokeType::rounded));
+    }
+};
 }

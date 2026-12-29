@@ -2,7 +2,7 @@
 #include "PluginProcessor.h"
 #include "Look.h"
 
-// Draws the graph tiles (when given a curve), the lengths (toggleable, text only) and the arrows.
+// Draws the graph tiles (when given a curve) and the lengths (text only).
 struct FlatButton final : juce::Button
 {
     explicit FlatButton (const juce::String& text, const ducker::Curve* c = nullptr) : Button (text), curve (c)
@@ -37,7 +37,7 @@ private:
     juce::Slider mix { juce::Slider::RotaryHorizontalVerticalDrag, juce::Slider::NoTextBox };
     juce::OwnedArray<FlatButton> lengths, tiles;
     juce::Path logo;
-    FlatButton previous { "<" }, next { ">" };
+    ui::ArrowButton previous { "<" }, next { ">" };
     int currentCurve = 0, currentShift = 0;
     juce::AudioProcessorValueTreeState::SliderAttachment mixAttachment;
     juce::ParameterAttachment lengthAttachment, curveAttachment, shiftAttachment;

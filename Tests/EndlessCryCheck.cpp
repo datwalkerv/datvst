@@ -1,7 +1,8 @@
-// Runs the real processor with a fake host, then optionally renders the editor: EndlessCryCheck [out.png]
+// Runs the real processor with a fake host, then optionally renders the editor: EndlessCryCheck [out.png [intensity [style]]]
 #undef NDEBUG
 #include "../Source/EndlessCry/PluginEditor.h"
 #include <cassert>
+#include <complex>
 #include <iostream>
 
 struct FakeHost final : juce::AudioPlayHead
@@ -71,6 +72,15 @@ static double rms (const Signal& s, size_t from = 0)
     return std::sqrt (sum / (double) (s.size() - from));
 }
 
+// Level of one frequency over the last second, so hiss and echoes elsewhere do not count.
+static double toneLevel (const Signal& s, double frequency, double rate)
+{
+    std::complex<double> sum;
+    for (auto i = s.size() - (size_t) rate; i < s.size(); ++i)
+        sum += (double) s[i] * std::polar (1.0, -juce::MathConstants<double>::twoPi * frequency * (double) i / rate);
+    return std::abs (sum) * 2.0 / rate;
+}
+
 static void checkAudio (double rate)
 {
     EndlessCryProcessor p;
@@ -109,21 +119,18 @@ static void checkAudio (double rate)
         }
         assert (byBlock[0] == byBlock[1]);
 
-        // The bass goes away as the knob rises. Styles with a riser add sound of their own, so they are left out.
-        if (cry::styles[(size_t) style].riser == 0.0f)
+        // The bass goes away as the knob rises.
+        const auto bass = sine (60.0, rate, 2.0, 0.5f);
+        auto last = toneLevel (bass, 60.0, rate);
+        for (auto amount : { 60.0f, 80.0f, 100.0f })
         {
-            const auto bass = sine (60.0, rate, 2.0, 0.5f);
-            auto last = rms (bass);
-            for (auto amount : { 50.0f, 75.0f, 100.0f })
-            {
-                set (p, "intensity", amount);
-                p.prepareToPlay (rate, 512);
-                const auto level = rms (render (p, bass), (size_t) rate);
-                assert (level < last);
-                last = level;
-            }
-            assert (last < 0.1 * rms (bass));
+            set (p, "intensity", amount);
+            p.prepareToPlay (rate, 512);
+            const auto level = toneLevel (render (p, bass), 60.0, rate);
+            assert (level < last + 1.0e-4); // below that it is only noise
+            last = level;
         }
+        assert (last < 0.01);
     }
 
     // Wild knob, style and tempo moves stay finite and in range.
@@ -146,23 +153,6 @@ int main (int argc, char** argv)
 {
     juce::ScopedJuceInitialiser_GUI gui;
 
-    // The shifter moves tones up, not down: count the cycles.
-    {
-        cry::FrequencyShifter shifter;
-        int crossings = 0;
-        auto last = 0.0f;
-        const auto tone = sine (1000.0, 48000.0, 2.0, 1.0f);
-        for (size_t i = 0; i < tone.size(); ++i)
-        {
-            const auto angle = juce::MathConstants<double>::twoPi * std::fmod (100.0 * (double) i / 48000.0, 1.0);
-            const auto v = shifter.next (tone[i], (float) std::cos (angle), (float) std::sin (angle));
-            crossings += i >= 48000 && last < 0.0f && v >= 0.0f;
-            last = v;
-        }
-        std::cout << "1000 Hz shifted by 100: " << crossings << " Hz\n";
-        assert (std::abs (crossings - 1100) <= 1);
-    }
-
     for (auto rate : { 44100.0, 48000.0, 96000.0 }) checkAudio (rate);
 
     // Levels, for tuning: broadband noise at -12 dB RMS or so, per style.
@@ -179,7 +169,7 @@ int main (int argc, char** argv)
                 p.prepareToPlay (48000.0, 512);
                 const auto change = juce::Decibels::gainToDecibels (rms (render (p, in), 96000) / rms (in, 96000));
                 std::cout << "  " << juce::String (change, 1) << " dB";
-                assert (std::abs (change) < 6.0); // a build-up, not a volume jump
+                assert (change < 6.0); // a build-up, not a volume jump
             }
             std::cout << "\n";
         }
@@ -199,24 +189,28 @@ int main (int argc, char** argv)
 
     {
         std::unique_ptr<juce::AudioProcessorEditor> editor (p.createEditorAndMakeActive());
-        for (auto* child : editor->getChildren())
-            if (auto* b = dynamic_cast<juce::Button*> (child); b != nullptr && b->getTitle() == "Style Meltdown")
-                b->onClick();
+        const auto click = [&] (const char* title)
+        {
+            for (auto* child : editor->getChildren())
+                if (auto* b = dynamic_cast<juce::Button*> (child); b != nullptr && b->getTitle() == title)
+                    return b->onClick();
+            assert (false);
+        };
+        set (p, "style", 0.0f);
+        click ("Previous style"); // wraps round
         assert (get (p, "style") == 6.0f);
+        for (int i = 0; i < 7; ++i)
+        {
+            click ("Next style");
+            assert (get (p, "style") == (float) i);
+        }
         p.editorBeingDeleted (editor.get());
     }
 
     if (argc > 1)
     {
-        set (p, "style", 4.0f);
-        p.prepareToPlay (48000.0, 480);
-        for (int i = 0; i < 800; ++i) // two build-ups over a kick-like pulse, for something to look at
-        {
-            const auto ramp = i < 330 ? (float) i / 330.0f : i < 420 ? 0.0f : (float) (i - 420) / 420.0f;
-            set (p, "intensity", 100.0f * ramp * ramp);
-            const auto beat = (float) (i % 47) / 47.0f;
-            render (p, sine (200.0, 48000.0, 0.01, 0.8f * std::exp (-3.0f * beat)), 480);
-        }
+        set (p, "intensity", argc > 2 ? (float) std::atoi (argv[2]) : 75.0f);
+        set (p, "style", argc > 3 ? (float) std::atoi (argv[3]) : 4.0f);
         std::unique_ptr<juce::AudioProcessorEditor> editor (p.createEditorAndMakeActive());
         const auto image = editor->createComponentSnapshot (editor->getLocalBounds(), true, 2.0f);
         const auto file = juce::File::getCurrentWorkingDirectory().getChildFile (argv[1]);

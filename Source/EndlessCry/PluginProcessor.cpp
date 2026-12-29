@@ -27,9 +27,6 @@ EndlessCryProcessor::EndlessCryProcessor()
 void EndlessCryProcessor::prepareToPlay (double rate, int)
 {
     engine.prepare (rate);
-    samplesPerBin = juce::jmax (1, (int) (rate * historySeconds / numBins));
-    binSamples = 0;
-    binPeak = 0.0f;
 }
 
 bool EndlessCryProcessor::isBusesLayoutSupported (const BusesLayout& layouts) const
@@ -58,19 +55,7 @@ void EndlessCryProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::
     for (int i = 0; i < buffer.getNumSamples(); ++i)
     {
         auto mono = left[i]; // stands in for the right channel on mono tracks
-        auto& other = right != nullptr ? right[i] : mono;
-        engine.process (left[i], other, amount, chosen, (float) bpm);
-
-        binPeak = juce::jmax (binPeak, std::abs (left[i]), std::abs (other));
-        if (++binSamples >= samplesPerBin)
-        {
-            const auto bin = (newestBin.load (std::memory_order_relaxed) + 1) % numBins;
-            peaks[(size_t) bin].store (binPeak, std::memory_order_relaxed);
-            intensities[(size_t) bin].store (amount, std::memory_order_relaxed);
-            newestBin.store (bin, std::memory_order_relaxed);
-            binSamples = 0;
-            binPeak = 0.0f;
-        }
+        engine.process (left[i], right != nullptr ? right[i] : mono, amount, chosen, (float) bpm);
     }
 }
 

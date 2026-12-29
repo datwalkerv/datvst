@@ -2,21 +2,10 @@
 #include "PluginProcessor.h"
 #include "../Look.h"
 
-// A style's name under a wave that grows wilder from the first style to the last.
-struct StyleTile final : juce::Button
+// Calm at 0% intensity, wailing into a rising red pool at 100%.
+struct Face final : juce::Component, private juce::Timer
 {
-    explicit StyleTile (int i) : Button (cry::styles[(size_t) i].name), index (i)
-    {
-        setMouseClickGrabsKeyboardFocus (false);
-    }
-    void paintButton (juce::Graphics&, bool over, bool down) override;
-    const int index;
-};
-
-// Scrolling output waveform with the intensity line on top.
-struct History final : juce::Component, private juce::Timer
-{
-    explicit History (EndlessCryProcessor&);
+    explicit Face (EndlessCryProcessor&);
     void paint (juce::Graphics&) override;
     void timerCallback() override { repaint(); }
     EndlessCryProcessor& processor;
@@ -31,11 +20,15 @@ public:
     void resized() override;
 
 private:
+    void changeStyle (int direction);
+
     ui::KnobLook look;
-    History history;
+    Face face;
     juce::Slider intensity { juce::Slider::RotaryHorizontalVerticalDrag, juce::Slider::NoTextBox };
-    juce::OwnedArray<StyleTile> tiles;
+    ui::ArrowButton previous { "<" }, next { ">" };
+    juce::Label name;
     juce::Path logo;
+    int currentStyle = 0;
     juce::AudioProcessorValueTreeState::SliderAttachment intensityAttachment;
     juce::ParameterAttachment styleAttachment;
 

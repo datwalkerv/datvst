@@ -29,18 +29,10 @@ public:
 
     juce::AudioProcessorValueTreeState params;
 
-    // The last few seconds, as a ring. Written by the audio thread, read by the editor.
-    static constexpr int numBins = 512;
-    static constexpr double historySeconds = 8.0;
-    std::array<std::atomic<float>, numBins> peaks {}, intensities {};
-    std::atomic<int> newestBin { 0 };
-
 private:
     std::atomic<float>& intensity;
     std::atomic<float>& style;
     cry::Engine engine;
-    int samplesPerBin = 1, binSamples = 0;
-    float binPeak = 0.0f;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (EndlessCryProcessor)
 };
