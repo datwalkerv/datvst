@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
 <title>datwalkerv VSTs</title>
-<meta name="description" content="Free VST3 plugins by datwalkerv for Mac and Windows. First up: Kickstop, tempo-synced ducking without sidechain routing.">
+<meta name="description" content="Free VST3 plugins by datwalkerv for Mac and Windows. Kickstop: tempo-synced ducking without sidechain routing. Endless Cry: one-knob build-ups.">
 <style>
 :root{color-scheme:dark;--red:#e5193a;--black:#0b0b0c;--panel:#1d1d20;--ink:#f4f4f5;--grey:#a5a5ac}
 *{box-sizing:border-box;min-width:0;margin:0}
@@ -20,7 +20,8 @@ a{color:inherit;text-underline-offset:3px}
 .plugin p{max-width:34em;margin-block:24px;font-size:19px}
 .plugin img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 24px 60px #5a0010b0}
 .get{display:flex;flex-wrap:wrap;gap:12px}
-.get a{flex:1 1 200px;max-width:280px;padding:14px 16px;border-radius:8px;background:var(--black);text-decoration:none;font-weight:600}
+.get>*{flex:1 1 200px;max-width:280px;padding:14px 16px;border-radius:8px;background:var(--black);text-decoration:none;font-weight:600}
+.get span{color:var(--grey)}
 .get a:hover{background:var(--panel)}
 .get small{display:block;font-size:14px;font-weight:400;color:var(--grey)}
 .install{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:40px 5vw;padding-block:clamp(40px,6vw,80px)}
@@ -49,20 +50,31 @@ footer{color:var(--grey);font-size:15px;border-top:1px solid var(--panel)}
   </div>
   <img src="site/kickstop.png" width="1440" height="880" alt="Kickstop's window: a waveform under a red volume curve, a mix knob at 85%, four lengths and 16 curve buttons">
 </section>
+<section class="plugin" id="endless-cry">
+  <div>
+    <h2><svg viewBox="0 -76 1056 78" role="img" aria-label="Endless Cry"><path d="M 4.8 -74.4 L 87.1 -74.4 L 87.1 -56.2 L 32.8 -56.2 L 32.8 -46.9 L 86 -46.9 L 86 -28.8 L 32.8 -28.8 L 32.8 -18.6 L 87.9 -18.6 L 87.9 0 L 4.8 0 Z M 96.1 -74.4 L 127.9 -74.4 L 171.1 -32.1 L 171.1 -74.4 L 199.3 -74.4 L 199.3 0 L 170.9 0 L 124.3 -45.1 L 124.3 0 L 96.1 0 Z M 208.9 0 L 208.9 -74.4 L 261.7 -74.4 Q 274.1 -74.4 283.7 -72.4 Q 293.3 -70.4 299.2 -67.1 Q 305.1 -63.8 308.9 -59.1 Q 312.6 -54.4 314 -49.6 Q 315.4 -44.8 315.4 -39.2 L 315.4 -36.2 Q 315.4 -30.7 314.2 -25.9 Q 312.9 -21.1 309.3 -16.2 Q 305.6 -11.3 299.9 -7.9 Q 294.1 -4.4 284.4 -2.2 Q 274.6 0 261.8 0 Z M 237.3 -54.9 L 237.3 -19.7 L 258.4 -19.7 Q 285.9 -19.7 285.9 -37.1 L 285.9 -37.7 Q 285.9 -54.9 258.4 -54.9 Z M 322.2 -74.4 L 350.6 -74.4 L 350.6 -21.3 L 402.2 -21.3 L 402.2 0 L 322.2 0 Z M 409.7 -74.4 L 492 -74.4 L 492 -56.2 L 437.7 -56.2 L 437.7 -46.9 L 490.9 -46.9 L 490.9 -28.8 L 437.7 -28.8 L 437.7 -18.6 L 492.8 -18.6 L 492.8 0 L 409.7 0 Z M 552.1 1.4 L 543 1.4 Q 497.6 1.4 497.6 -25 L 497.6 -26 L 528.8 -26 Q 529.6 -15.5 547.4 -15.5 L 548.3 -15.5 Q 554 -15.5 557.8 -16.1 Q 561.6 -16.6 563.4 -17.7 Q 565.2 -18.7 565.9 -19.9 Q 566.5 -21 566.5 -22.5 L 566.5 -22.6 Q 566.5 -24.7 565.5 -26 Q 564.4 -27.2 560.5 -28.2 Q 556.5 -29.1 549 -29.3 L 535.2 -29.7 Q 498.7 -30.7 498.7 -52.1 L 498.7 -53 Q 498.7 -56.9 499.8 -60.1 Q 500.9 -63.2 503.8 -66.2 Q 506.7 -69.2 511.4 -71.2 Q 516.1 -73.2 523.8 -74.5 Q 531.4 -75.7 541.5 -75.7 L 550.4 -75.7 Q 595.6 -75.7 595.6 -52.2 L 595.6 -51.4 L 564.7 -51.4 Q 563.8 -59.3 546.7 -59.3 L 545.7 -59.3 Q 538.7 -59.3 534.9 -58.5 Q 531.1 -57.6 530.2 -56.6 Q 529.3 -55.5 529.3 -53.8 L 529.3 -53.7 Q 529.3 -52 530.4 -50.9 Q 531.4 -49.8 535.1 -49 Q 538.8 -48.1 545.5 -48 L 558.9 -47.7 Q 580 -47.1 589.1 -41.9 Q 598.2 -36.6 598.2 -25.3 L 598.2 -23.9 Q 598.2 -19.8 597.2 -16.5 Q 596.2 -13.1 593.2 -9.7 Q 590.2 -6.2 585.3 -3.9 Q 580.3 -1.5 571.9 -0.1 Q 563.4 1.4 552.1 1.4 Z M 656 1.4 L 646.9 1.4 Q 601.5 1.4 601.5 -25 L 601.5 -26 L 632.7 -26 Q 633.5 -15.5 651.3 -15.5 L 652.2 -15.5 Q 657.9 -15.5 661.7 -16.1 Q 665.5 -16.6 667.3 -17.7 Q 669.1 -18.7 669.8 -19.9 Q 670.4 -21 670.4 -22.5 L 670.4 -22.6 Q 670.4 -24.7 669.4 -26 Q 668.3 -27.2 664.4 -28.2 Q 660.4 -29.1 652.9 -29.3 L 639.1 -29.7 Q 602.6 -30.7 602.6 -52.1 L 602.6 -53 Q 602.6 -56.9 603.7 -60.1 Q 604.8 -63.2 607.7 -66.2 Q 610.6 -69.2 615.3 -71.2 Q 620 -73.2 627.7 -74.5 Q 635.3 -75.7 645.4 -75.7 L 654.3 -75.7 Q 699.5 -75.7 699.5 -52.2 L 699.5 -51.4 L 668.6 -51.4 Q 667.7 -59.3 650.6 -59.3 L 649.6 -59.3 Q 642.6 -59.3 638.8 -58.5 Q 635 -57.6 634.1 -56.6 Q 633.2 -55.5 633.2 -53.8 L 633.2 -53.7 Q 633.2 -52 634.3 -50.9 Q 635.3 -49.8 639 -49 Q 642.7 -48.1 649.4 -48 L 662.8 -47.7 Q 683.9 -47.1 693 -41.9 Q 702.1 -36.6 702.1 -25.3 L 702.1 -23.9 Q 702.1 -19.8 701.1 -16.5 Q 700.1 -13.1 697.1 -9.7 Q 694.1 -6.2 689.2 -3.9 Q 684.2 -1.5 675.8 -0.1 Q 667.3 1.4 656 1.4 Z M 792.9 1.4 L 789 1.4 Q 775.9 1.4 766.1 -1.2 Q 756.2 -3.8 750.7 -7.7 Q 745.2 -11.5 741.8 -16.8 Q 738.4 -22.1 737.4 -26.6 Q 736.4 -31.1 736.4 -36 L 736.4 -38.9 Q 736.4 -43.9 737.4 -48.3 Q 738.3 -52.7 741.6 -58 Q 744.9 -63.2 750.4 -67 Q 755.8 -70.7 765.8 -73.3 Q 775.7 -75.8 789 -75.8 L 792.9 -75.8 Q 802.2 -75.8 810 -74.6 Q 817.7 -73.4 823 -71.5 Q 828.2 -69.6 832.3 -67 Q 836.3 -64.3 838.6 -61.6 Q 840.9 -58.9 842.4 -55.9 Q 843.8 -52.8 844.3 -50.4 Q 844.7 -48 844.7 -45.7 L 844.7 -44.4 L 815.2 -44.4 Q 811.8 -55.8 790.7 -55.8 Q 765.8 -55.8 765.8 -38.4 L 765.8 -37.2 Q 765.8 -33.9 767 -30.9 Q 768.1 -27.9 770.8 -25 Q 773.4 -22.1 778.6 -20.4 Q 783.7 -18.7 790.8 -18.7 Q 797 -18.7 801.7 -19.9 Q 806.4 -21 808.8 -22.4 Q 811.2 -23.8 812.8 -25.9 Q 814.4 -28 814.7 -28.9 Q 815 -29.8 815.3 -30.9 L 844.7 -30.9 L 844.7 -29.3 Q 844.7 -25.9 843.7 -22.4 Q 842.7 -18.8 839.3 -14.4 Q 835.9 -9.9 830.6 -6.6 Q 825.2 -3.2 815.5 -0.9 Q 805.7 1.4 792.9 1.4 Z M 879.9 -56.3 L 879.9 -43.5 L 912.5 -43.5 Q 921.1 -43.5 921.1 -49.9 L 921.1 -50 Q 921.1 -56.3 912.5 -56.3 Z M 879.9 -25.5 L 879.9 0 L 851.5 0 L 851.5 -74.4 L 919.1 -74.4 Q 950.4 -74.4 950.4 -55.3 L 950.4 -54.2 Q 950.4 -50.4 948.9 -47.3 Q 947.4 -44.2 945 -42.3 Q 942.5 -40.4 940.2 -39.3 Q 937.8 -38.2 935.4 -37.6 Q 942.5 -36 946.6 -31.5 Q 950.7 -26.9 950.7 -19.9 L 950.7 -8.9 Q 950.7 -3.1 952.1 -0.5 L 952.1 0 L 923.1 0 Q 922.2 -1 922.2 -3.9 L 922.2 -12.6 Q 922.2 -19.2 918.8 -22.4 Q 915.3 -25.5 907.1 -25.5 Z M 987.2 0 L 987.2 -28 L 946.5 -74.4 L 980.5 -74.4 L 1002.2 -48.7 L 1024.3 -74.4 L 1055.4 -74.4 L 1015.6 -27.8 L 1015.6 0 Z"/></svg></h2>
+    <p>Builds tension with one knob. Turn up the intensity to thin out the bass and pile on drive, echo and reverb, then snap it back to zero for the drop. Seven styles, from Sniffle to Meltdown.</p>
+    <div class="get">
+      <a href="dist/EndlessCry-Mac.zip" download>Download for Mac<small>Apple Silicon, macOS 11+</small></a>
+      <span>Windows<small>Coming soon</small></span>
+    </div>
+  </div>
+  <img src="site/endless-cry.png" width="1440" height="880" alt="Endless Cry's window: a waveform under a red intensity line that climbs and drops, an intensity knob at 81% and seven style buttons">
+</section>
 <section class="install">
   <div>
     <h3>Install on Mac</h3>
     <ol>
-      <li>Unzip the download and move <code>Kickstop.vst3</code> to <code>~/Library/Audio/Plug-Ins/VST3</code>.</li>
-      <li>The plugin isn't notarized by Apple, so macOS may block it. To allow it, run this in Terminal: <code>xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/Kickstop.vst3</code></li>
+      <li>Unzip the download and move the <code>.vst3</code> file to <code>~/Library/Audio/Plug-Ins/VST3</code>.</li>
+      <li>The plugins aren't notarized by Apple, so macOS may block them. To allow one, run its line in Terminal: <code>xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/Kickstop.vst3</code> or <code>xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/"Endless Cry.vst3"</code></li>
       <li>Rescan plugins in your DAW.</li>
     </ol>
   </div>
   <div>
     <h3>Install on Windows</h3>
     <ol>
-      <li>Unzip the download and move the <code>Kickstop.vst3</code> folder to <code>C:\Program Files\Common Files\VST3</code>.</li>
-      <li>The plugin isn't code-signed, so Windows may show a warning.</li>
+      <li>Unzip the download and move the <code>.vst3</code> folder to <code>C:\Program Files\Common Files\VST3</code>.</li>
+      <li>The plugins aren't code-signed, so Windows may show a warning.</li>
       <li>Rescan plugins in your DAW.</li>
     </ol>
   </div>
@@ -70,8 +82,9 @@ footer{color:var(--grey);font-size:15px;border-top:1px solid var(--panel)}
     <h3>Use it in FL Studio</h3>
     <ol>
       <li>Open Options &gt; Manage plugins and click Find installed plugins.</li>
-      <li>Add Kickstop to the mixer track you want to duck, not to the kick.</li>
-      <li>Press play. It follows the song position, so it does nothing while playback is stopped.</li>
+      <li>Kickstop: add it to the mixer track you want to duck, not to the kick.</li>
+      <li>Press play. Kickstop follows the song position, so it does nothing while playback is stopped.</li>
+      <li>Endless Cry: add it to the master, a bus or a single track. Automate Intensity up through the build, then back to 0 on the drop.</li>
     </ol>
   </div>
 </section>

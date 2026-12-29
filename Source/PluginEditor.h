@@ -1,11 +1,6 @@
 #pragma once
 #include "PluginProcessor.h"
-
-struct KickstopLook final : juce::LookAndFeel_V4
-{
-    void drawRotarySlider (juce::Graphics&, int x, int y, int w, int h, float pos,
-                           float startAngle, float endAngle, juce::Slider&) override;
-};
+#include "Look.h"
 
 // Draws the graph tiles (when given a curve), the lengths (toggleable, text only) and the arrows.
 struct FlatButton final : juce::Button
@@ -37,7 +32,7 @@ public:
 private:
     void moveGraph (int direction);
 
-    KickstopLook look;
+    ui::KnobLook look;
     Display display;
     juce::Slider mix { juce::Slider::RotaryHorizontalVerticalDrag, juce::Slider::NoTextBox };
     juce::OwnedArray<FlatButton> lengths, tiles;

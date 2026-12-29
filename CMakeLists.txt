@@ -36,6 +36,21 @@ target_link_libraries(Kickstop
   PRIVATE juce::juce_audio_utils
   PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
 
+juce_add_plugin(EndlessCry
+  PRODUCT_NAME "Endless Cry"
+  COMPANY_NAME "datwalkerv"
+  BUNDLE_ID com.datwalkerv.endlesscry
+  PLUGIN_MANUFACTURER_CODE Datw
+  PLUGIN_CODE Ecry
+  FORMATS VST3
+  VST3_CATEGORIES Fx
+  COPY_PLUGIN_AFTER_BUILD ${install_plugin})
+target_sources(EndlessCry PRIVATE Source/EndlessCry/PluginProcessor.cpp Source/EndlessCry/PluginEditor.cpp)
+target_compile_definitions(EndlessCry PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
+target_link_libraries(EndlessCry
+  PRIVATE juce::juce_audio_utils juce::juce_dsp
+  PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
+
 enable_testing()
 add_executable(DuckerTest Tests/DuckerTest.cpp)
 add_test(NAME DuckerTest COMMAND DuckerTest)
@@ -44,3 +59,8 @@ target_include_directories(PluginCheck PRIVATE $<TARGET_PROPERTY:Kickstop,INCLUD
 target_compile_definitions(PluginCheck PRIVATE $<TARGET_PROPERTY:Kickstop,COMPILE_DEFINITIONS>)
 target_link_libraries(PluginCheck PRIVATE Kickstop)
 add_test(NAME PluginCheck COMMAND PluginCheck)
+add_executable(EndlessCryCheck Tests/EndlessCryCheck.cpp)
+target_include_directories(EndlessCryCheck PRIVATE $<TARGET_PROPERTY:EndlessCry,INCLUDE_DIRECTORIES>)
+target_compile_definitions(EndlessCryCheck PRIVATE $<TARGET_PROPERTY:EndlessCry,COMPILE_DEFINITIONS>)
+target_link_libraries(EndlessCryCheck PRIVATE EndlessCry)
+add_test(NAME EndlessCryCheck COMMAND EndlessCryCheck)
