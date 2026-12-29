@@ -181,7 +181,7 @@ int main (int argc, char** argv)
     juce::MemoryBlock state;
     p.getStateInformation (state);
     EndlessCryProcessor restored;
-    assert (get (restored, "intensity") == 0.0f && get (restored, "style") == 2.0f);
+    assert (get (restored, "intensity") == 0.0f && get (restored, "style") == 0.0f);
     restored.setStateInformation (state.getData(), (int) state.getSize());
     assert (std::abs (get (restored, "intensity") - 42.0f) < 0.01f && get (restored, "style") == 5.0f);
     restored.setStateInformation ("junk", 4); // must not crash or change anything

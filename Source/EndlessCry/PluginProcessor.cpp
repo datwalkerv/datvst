@@ -11,7 +11,7 @@ static juce::AudioProcessorValueTreeState::ParameterLayout makeLayout()
             juce::NormalisableRange<float> (0.0f, 100.0f), 0.0f,
             juce::AudioParameterFloatAttributes().withLabel ("%").withStringFromValueFunction (
                 [] (float v, int) { return juce::String (juce::roundToInt (v)); })),
-        std::make_unique<juce::AudioParameterChoice> (juce::ParameterID { "style", 1 }, "Style", styleNames, 2)
+        std::make_unique<juce::AudioParameterChoice> (juce::ParameterID { "style", 1 }, "Style", styleNames, 0)
     };
 }
 
