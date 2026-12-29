@@ -8,7 +8,12 @@ const juce::Colour background { 0xff0b0b0c }, panel { 0xff121214 }, raised { 0xf
 
 juce::Font font (float height, const char* style = "Regular")
 {
+   #if JUCE_WINDOWS
+    // Segoe UI has no Medium.
+    return juce::Font (juce::FontOptions ("Segoe UI", juce::String (style) == "Medium" ? "Semibold" : style, height));
+   #else
     return juce::Font (juce::FontOptions ("Helvetica Neue", style, height));
+   #endif
 }
 
 juce::Path curvePath (const ducker::Curve& c, juce::Rectangle<float> r, double shift = 0.0)

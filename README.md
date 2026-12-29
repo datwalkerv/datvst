@@ -2,9 +2,10 @@
 
 By datwalkerv.
 
-Tempo-synced ducking (sidechain-style pumping without routing) as a VST3 for Apple Silicon Macs.
+Tempo-synced ducking (sidechain-style pumping without routing) as a VST3 for Apple Silicon Macs and 64-bit Windows.
 
 ## Build and install
+### Mac
 Needs the Xcode Command Line Tools and CMake (`brew install cmake`). The first configure downloads JUCE 9.0.7.
 
     cmake -B build
@@ -12,6 +13,18 @@ Needs the Xcode Command Line Tools and CMake (`brew install cmake`). The first c
     ctest --test-dir build --output-on-failure
 
 The build copies the plugin to `~/Library/Audio/Plug-Ins/VST3/Kickstop.vst3`.
+
+### Windows
+Every push builds and tests the plugin on GitHub: open the latest run under Actions and download `Kickstop-Windows`.
+Unzip it and copy the `Kickstop.vst3` folder to `C:\Program Files\Common Files\VST3`.
+
+To build it yourself, install Visual Studio with the C++ workload and CMake:
+
+    cmake -B build -A x64
+    cmake --build build --config Release
+    ctest --test-dir build -C Release --output-on-failure
+
+The plugin ends up in `build\Kickstop_artefacts\Release\VST3`.
 
 ## FL Studio
 1. Options > Manage plugins > Find installed plugins.

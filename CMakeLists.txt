@@ -4,6 +4,8 @@ set(CMAKE_OSX_ARCHITECTURES arm64 CACHE STRING "")
 if(NOT CMAKE_BUILD_TYPE)
   set(CMAKE_BUILD_TYPE Release CACHE STRING "" FORCE)
 endif()
+# Static MSVC runtime, so Windows users need no Visual C++ redistributable.
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 project(Kickstop VERSION 1.0.0)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -12,6 +14,12 @@ include(FetchContent)
 FetchContent_Declare(JUCE GIT_REPOSITORY https://github.com/juce-framework/JUCE.git GIT_TAG 9.0.7 GIT_SHALLOW TRUE)
 FetchContent_MakeAvailable(JUCE)
 
+# The Windows VST3 folder needs admin rights, so only the Mac build installs itself.
+if(APPLE)
+  set(install_plugin TRUE)
+else()
+  set(install_plugin FALSE)
+endif()
 juce_add_plugin(Kickstop
   PRODUCT_NAME "Kickstop"
   COMPANY_NAME "datwalkerv"
@@ -21,7 +29,7 @@ juce_add_plugin(Kickstop
   PLUGIN_CODE Undt
   FORMATS VST3
   VST3_CATEGORIES Fx Dynamics
-  COPY_PLUGIN_AFTER_BUILD TRUE)
+  COPY_PLUGIN_AFTER_BUILD ${install_plugin})
 target_sources(Kickstop PRIVATE Source/PluginProcessor.cpp Source/PluginEditor.cpp)
 target_compile_definitions(Kickstop PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
 target_link_libraries(Kickstop

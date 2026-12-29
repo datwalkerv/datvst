@@ -1,0 +1,18 @@
+name: Windows
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - run: cmake -B build -A x64
+      - run: cmake --build build --config Release --parallel
+      - run: ctest --test-dir build -C Release --output-on-failure --timeout 120
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Kickstop-Windows
+          path: build/Kickstop_artefacts/Release/VST3
+          if-no-files-found: error
