@@ -1,0 +1,48 @@
+{
+  "Name": "Valkyrie Room",
+  "Version": "1.0.0",
+  "Factory Info": {
+    "Vendor": "datwalkerv",
+    "URL": "",
+    "E-Mail": "",
+    "Flags": {
+      "Unicode": true,
+      "Classes Discardable": false,
+      "Component Non Discardable": false,
+    },
+  },
+  "Classes": [
+    {
+      "CID": "ABCDEF019182FAEB44617477566B726D",
+      "Category": "Audio Module Class",
+      "Name": "Valkyrie Room",
+      "Vendor": "datwalkerv",
+      "Version": "1.0.0",
+      "SDKVersion": "VST 3.8.0",
+      "Sub Categories": [
+        "Fx",
+        "Reverb",
+      ],
+      "Class Flags": 0,
+      "Cardinality": 2147483647,
+      "Snapshots": [
+      ],
+    },
+    {
+      "CID": "ABCDEF011234ABCD44617477566B726D",
+      "Category": "Component Controller Class",
+      "Name": "Valkyrie Room",
+      "Vendor": "datwalkerv",
+      "Version": "1.0.0",
+      "SDKVersion": "VST 3.8.0",
+      "Sub Categories": [
+        "Fx",
+        "Reverb",
+      ],
+      "Class Flags": 0,
+      "Cardinality": 2147483647,
+      "Snapshots": [
+      ],
+    },
+  ],
+}

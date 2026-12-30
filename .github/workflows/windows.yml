@@ -21,3 +21,8 @@ jobs:
           name: EndlessCry-Windows
           path: build/EndlessCry_artefacts/Release/VST3
           if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ValkyrieRoom-Windows
+          path: build/ValkyrieRoom_artefacts/Release/VST3
+          if-no-files-found: error

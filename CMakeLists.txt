@@ -51,6 +51,21 @@ target_link_libraries(EndlessCry
   PRIVATE juce::juce_audio_utils juce::juce_dsp
   PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
 
+juce_add_plugin(ValkyrieRoom
+  PRODUCT_NAME "Valkyrie Room"
+  COMPANY_NAME "datwalkerv"
+  BUNDLE_ID com.datwalkerv.valkyrieroom
+  PLUGIN_MANUFACTURER_CODE Datw
+  PLUGIN_CODE Vkrm
+  FORMATS VST3
+  VST3_CATEGORIES Fx Reverb
+  COPY_PLUGIN_AFTER_BUILD ${install_plugin})
+target_sources(ValkyrieRoom PRIVATE Source/ValkyrieRoom/PluginProcessor.cpp Source/ValkyrieRoom/PluginEditor.cpp)
+target_compile_definitions(ValkyrieRoom PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
+target_link_libraries(ValkyrieRoom
+  PRIVATE juce::juce_audio_utils juce::juce_dsp
+  PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
+
 enable_testing()
 add_executable(DuckerTest Tests/DuckerTest.cpp)
 add_test(NAME DuckerTest COMMAND DuckerTest)
@@ -64,3 +79,11 @@ target_include_directories(EndlessCryCheck PRIVATE $<TARGET_PROPERTY:EndlessCry,
 target_compile_definitions(EndlessCryCheck PRIVATE $<TARGET_PROPERTY:EndlessCry,COMPILE_DEFINITIONS>)
 target_link_libraries(EndlessCryCheck PRIVATE EndlessCry)
 add_test(NAME EndlessCryCheck COMMAND EndlessCryCheck)
+add_executable(ValkyrieRoomCheck Tests/ValkyrieRoomCheck.cpp)
+target_include_directories(ValkyrieRoomCheck PRIVATE $<TARGET_PROPERTY:ValkyrieRoom,INCLUDE_DIRECTORIES>)
+target_compile_definitions(ValkyrieRoomCheck PRIVATE $<TARGET_PROPERTY:ValkyrieRoom,COMPILE_DEFINITIONS>)
+target_link_libraries(ValkyrieRoomCheck PRIVATE ValkyrieRoom)
+add_test(NAME ValkyrieRoomCheck COMMAND ValkyrieRoomCheck)
+foreach(rate 44100 48000 96000)
+  add_test(NAME ValkyrieRoomCheck${rate} COMMAND ValkyrieRoomCheck ${rate})
+endforeach()

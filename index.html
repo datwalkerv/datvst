@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
 <title>datwalkerv VSTs</title>
-<meta name="description" content="Free VST3 plugins by datwalkerv for Mac and Windows. Kickstop: tempo-synced ducking without sidechain routing. Endless Cry: one-knob build-ups.">
+<meta name="description" content="Free VST3 plugins by datwalkerv for Mac and Windows. Kickstop: tempo-synced ducking without sidechain routing. Endless Cry: one-knob build-ups. Valkyrie Room: reverb with six modes.">
 <style>
 :root{color-scheme:dark;--red:#e5193a;--black:#0b0b0c;--panel:#1d1d20;--ink:#f4f4f5;--grey:#a5a5ac}
 *{box-sizing:border-box;min-width:0;margin:0}
@@ -20,7 +20,8 @@ a{color:inherit;text-underline-offset:3px}
 .plugin p{max-width:34em;margin-block:24px;font-size:19px}
 .plugin img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 24px 60px #5a0010b0}
 .get{display:flex;flex-wrap:wrap;gap:12px}
-.get a{flex:1 1 200px;max-width:280px;padding:14px 16px;border-radius:8px;background:var(--black);text-decoration:none;font-weight:600}
+.get>*{flex:1 1 200px;max-width:280px;padding:14px 16px;border-radius:8px;background:var(--black);text-decoration:none;font-weight:600}
+.get span{color:var(--grey)}
 .get a:hover{background:var(--panel)}
 .get small{display:block;font-size:14px;font-weight:400;color:var(--grey)}
 .install{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:40px 5vw;padding-block:clamp(40px,6vw,80px)}
@@ -60,12 +61,23 @@ footer{color:var(--grey);font-size:15px;border-top:1px solid var(--panel)}
   </div>
   <img src="site/endless-cry.png" width="1440" height="880" alt="Endless Cry's window: an intensity knob at 75%, a style selector set to Slap in the Feels, and a face crying into a red pool">
 </section>
+<section class="plugin" id="valkyrie-room">
+  <div>
+    <h2><svg viewBox="0 -76 1240 78" role="img" aria-label="Valkyrie Room"><path d="M 74 0 L 36.3 0 L -1.3 -74.4 L 30.9 -74.4 L 55.9 -22.5 L 79.4 -74.4 L 108.9 -74.4 Z M 159.8 -30.6 L 147.3 -56.2 L 135.1 -30.6 Z M 174.7 0 L 168.9 -12 L 126.4 -12 L 120.7 0 L 91.9 0 L 128.7 -74.4 L 166.9 -74.4 L 205.8 0 Z M 209 -74.4 L 237.4 -74.4 L 237.4 -21.3 L 289 -21.3 L 289 0 L 209 0 Z M 324.9 0 L 296.5 0 L 296.5 -74.4 L 324.9 -74.4 L 324.9 -45 L 361.5 -74.4 L 396.8 -74.4 L 353.5 -40.6 L 398.2 0 L 361.2 0 L 324.9 -33.3 Z M 432.7 0 L 432.7 -28 L 392 -74.4 L 426 -74.4 L 447.7 -48.7 L 469.8 -74.4 L 500.9 -74.4 L 461.1 -27.8 L 461.1 0 Z M 532.1 -56.3 L 532.1 -43.5 L 564.7 -43.5 Q 573.3 -43.5 573.3 -49.9 L 573.3 -50 Q 573.3 -56.3 564.7 -56.3 Z M 532.1 -25.5 L 532.1 0 L 503.7 0 L 503.7 -74.4 L 571.3 -74.4 Q 602.6 -74.4 602.6 -55.3 L 602.6 -54.2 Q 602.6 -50.4 601.1 -47.3 Q 599.6 -44.2 597.2 -42.3 Q 594.7 -40.4 592.4 -39.3 Q 590 -38.2 587.6 -37.6 Q 594.7 -36 598.8 -31.5 Q 602.9 -26.9 602.9 -19.9 L 602.9 -8.9 Q 602.9 -3.1 604.3 -0.5 L 604.3 0 L 575.3 0 Q 574.4 -1 574.4 -3.9 L 574.4 -12.6 Q 574.4 -19.2 571 -22.4 Q 567.5 -25.5 559.3 -25.5 Z M 639 -74.4 L 639 0 L 610.7 0 L 610.7 -74.4 Z M 648.6 -74.4 L 730.9 -74.4 L 730.9 -56.2 L 676.6 -56.2 L 676.6 -46.9 L 729.8 -46.9 L 729.8 -28.8 L 676.6 -28.8 L 676.6 -18.6 L 731.7 -18.6 L 731.7 0 L 648.6 0 Z M 798.7 -56.3 L 798.7 -43.5 L 831.3 -43.5 Q 839.9 -43.5 839.9 -49.9 L 839.9 -50 Q 839.9 -56.3 831.3 -56.3 Z M 798.7 -25.5 L 798.7 0 L 770.3 0 L 770.3 -74.4 L 837.9 -74.4 Q 869.2 -74.4 869.2 -55.3 L 869.2 -54.2 Q 869.2 -50.4 867.7 -47.3 Q 866.2 -44.2 863.8 -42.3 Q 861.3 -40.4 859 -39.3 Q 856.6 -38.2 854.2 -37.6 Q 861.3 -36 865.4 -31.5 Q 869.5 -26.9 869.5 -19.9 L 869.5 -8.9 Q 869.5 -3.1 870.9 -0.5 L 870.9 0 L 841.9 0 Q 841 -1 841 -3.9 L 841 -12.6 Q 841 -19.2 837.6 -22.4 Q 834.1 -25.5 825.9 -25.5 Z M 928.7 -75.8 L 933.2 -75.8 Q 943.1 -75.8 951.3 -74.5 Q 959.4 -73.1 965 -71 Q 970.5 -68.8 974.7 -65.7 Q 978.8 -62.5 981.2 -59.3 Q 983.6 -56.1 985.1 -52.3 Q 986.5 -48.5 987 -45.4 Q 987.4 -42.3 987.4 -38.9 L 987.4 -35.9 Q 987.4 -32.5 987 -29.4 Q 986.5 -26.3 985.1 -22.5 Q 983.6 -18.6 981.3 -15.4 Q 978.9 -12.1 974.7 -8.9 Q 970.5 -5.7 965 -3.5 Q 959.5 -1.3 951.4 0.1 Q 943.2 1.4 933.2 1.4 L 928.7 1.4 Q 918.7 1.4 910.6 0.1 Q 902.4 -1.3 896.9 -3.5 Q 891.3 -5.7 887.1 -8.9 Q 882.9 -12.1 880.6 -15.4 Q 878.2 -18.6 876.8 -22.5 Q 875.3 -26.3 874.9 -29.4 Q 874.4 -32.5 874.4 -35.9 L 874.4 -38.9 Q 874.4 -42.3 874.9 -45.4 Q 875.3 -48.5 876.8 -52.3 Q 878.2 -56.1 880.6 -59.3 Q 882.9 -62.5 887.1 -65.7 Q 891.3 -68.8 896.9 -71 Q 902.4 -73.1 910.6 -74.5 Q 918.7 -75.8 928.7 -75.8 Z M 958 -36.8 L 958 -38.2 Q 958 -41.5 956.8 -44.4 Q 955.6 -47.2 952.8 -49.9 Q 949.9 -52.6 944.3 -54.2 Q 938.7 -55.8 930.9 -55.8 Q 922.9 -55.8 917.3 -54.2 Q 911.7 -52.6 908.9 -49.9 Q 906.1 -47.2 905 -44.4 Q 903.8 -41.5 903.8 -38.2 L 903.8 -37 Q 903.8 -33.7 905 -30.8 Q 906.2 -27.8 909 -25 Q 911.8 -22.1 917.5 -20.4 Q 923.1 -18.7 930.9 -18.7 Q 938.7 -18.7 944.4 -20.4 Q 950 -22 952.8 -24.8 Q 955.6 -27.6 956.8 -30.6 Q 958 -33.5 958 -36.8 Z M 1046.3 -75.8 L 1050.8 -75.8 Q 1060.7 -75.8 1068.9 -74.5 Q 1077 -73.1 1082.6 -71 Q 1088.1 -68.8 1092.3 -65.7 Q 1096.4 -62.5 1098.8 -59.3 Q 1101.2 -56.1 1102.7 -52.3 Q 1104.1 -48.5 1104.6 -45.4 Q 1105 -42.3 1105 -38.9 L 1105 -35.9 Q 1105 -32.5 1104.6 -29.4 Q 1104.1 -26.3 1102.7 -22.5 Q 1101.2 -18.6 1098.9 -15.4 Q 1096.5 -12.1 1092.3 -8.9 Q 1088.1 -5.7 1082.6 -3.5 Q 1077.1 -1.3 1069 0.1 Q 1060.8 1.4 1050.8 1.4 L 1046.3 1.4 Q 1036.3 1.4 1028.2 0.1 Q 1020 -1.3 1014.5 -3.5 Q 1008.9 -5.7 1004.7 -8.9 Q 1000.5 -12.1 998.2 -15.4 Q 995.8 -18.6 994.4 -22.5 Q 992.9 -26.3 992.5 -29.4 Q 992 -32.5 992 -35.9 L 992 -38.9 Q 992 -42.3 992.5 -45.4 Q 992.9 -48.5 994.4 -52.3 Q 995.8 -56.1 998.2 -59.3 Q 1000.5 -62.5 1004.7 -65.7 Q 1008.9 -68.8 1014.5 -71 Q 1020 -73.1 1028.2 -74.5 Q 1036.3 -75.8 1046.3 -75.8 Z M 1075.6 -36.8 L 1075.6 -38.2 Q 1075.6 -41.5 1074.4 -44.4 Q 1073.2 -47.2 1070.4 -49.9 Q 1067.5 -52.6 1061.9 -54.2 Q 1056.3 -55.8 1048.5 -55.8 Q 1040.5 -55.8 1034.9 -54.2 Q 1029.3 -52.6 1026.5 -49.9 Q 1023.7 -47.2 1022.6 -44.4 Q 1021.4 -41.5 1021.4 -38.2 L 1021.4 -37 Q 1021.4 -33.7 1022.6 -30.8 Q 1023.8 -27.8 1026.6 -25 Q 1029.4 -22.1 1035.1 -20.4 Q 1040.7 -18.7 1048.5 -18.7 Q 1056.3 -18.7 1062 -20.4 Q 1067.6 -22 1070.4 -24.8 Q 1073.2 -27.6 1074.4 -30.6 Q 1075.6 -33.5 1075.6 -36.8 Z M 1112.1 0 L 1112.1 -74.4 L 1151.1 -74.4 L 1173.9 -32.6 L 1197.1 -74.4 L 1234.5 -74.4 L 1234.5 0 L 1206.4 0 L 1206.4 -46.4 L 1180.3 0 L 1165.8 0 L 1139.8 -46.4 L 1139.8 0 Z"/></svg></h2>
+    <p>A reverb for anything from a tight drum room to a tail that rings for over a minute. Shape the early echoes and the late tail separately, or start from one of six modes and nine presets.</p>
+    <div class="get">
+      <a href="dist/ValkyrieRoom-Mac.zip" download>Download for Mac<small>Apple Silicon, macOS 11+</small></a>
+      <span>Windows<small>Coming soon</small></span>
+    </div>
+  </div>
+  <img src="site/valkyrie-room.png" width="1440" height="880" alt="Valkyrie Room's window: five tall red faders, eight knobs for the late reverb, and selectors for the mode and preset">
+</section>
 <section class="install">
   <div>
     <h3>Install on Mac</h3>
     <ol>
       <li>Unzip the download and move the <code>.vst3</code> file to <code>~/Library/Audio/Plug-Ins/VST3</code>.</li>
-      <li>The plugins aren't notarized by Apple, so macOS may block them. To allow one, run its line in Terminal: <code>xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/Kickstop.vst3</code> or <code>xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/"Endless Cry.vst3"</code></li>
+      <li>The plugins aren't notarized by Apple, so macOS may block them. To allow one, run its line in Terminal: <code>xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/Kickstop.vst3</code>, <code>xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/"Endless Cry.vst3"</code> or <code>xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/"Valkyrie Room.vst3"</code></li>
       <li>Rescan plugins in your DAW.</li>
     </ol>
   </div>
@@ -84,6 +96,7 @@ footer{color:var(--grey);font-size:15px;border-top:1px solid var(--panel)}
       <li>Kickstop: add it to the mixer track you want to duck, not to the kick.</li>
       <li>Press play. Kickstop follows the song position, so it does nothing while playback is stopped.</li>
       <li>Endless Cry: add it to the master, a bus or a single track. Automate Intensity up through the build, then back to 0 on the drop.</li>
+      <li>Valkyrie Room: add it to a track and set Mix, or put it on a send track with Mix at 100%.</li>
     </ol>
   </div>
 </section>
